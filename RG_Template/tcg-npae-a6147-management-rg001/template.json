@@ -1,0 +1,293 @@
+{
+    "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+        "vaults_tcgnpaea6657kv001_name": {
+            "defaultValue": "tcgnpaea6657kv001",
+            "type": "String"
+        },
+        "privateEndpoints_tcg_npae_a6147s001_pe001_name": {
+            "defaultValue": "tcg-npae-a6147s001-pe001",
+            "type": "String"
+        },
+        "privateEndpoints_tcg_npae_a6147s001_pe002_name": {
+            "defaultValue": "tcg-npae-a6147s001-pe002",
+            "type": "String"
+        },
+        "privateEndpoints_tcg_npae_a6147s001_pe003_name": {
+            "defaultValue": "tcg-npae-a6147s001-pe003",
+            "type": "String"
+        },
+        "privateDnsZones_privatelink_blob_core_windows_net_name": {
+            "defaultValue": "privatelink.blob.core.windows.net",
+            "type": "String"
+        },
+        "virtualNetworks_vnet_dev_001_externalid": {
+            "defaultValue": "/subscriptions/5f5542da-d967-40a1-b5f7-55d5fad7b90c/resourceGroups/tcg-npae-a6147-network-rg001/providers/Microsoft.Network/virtualNetworks/vnet-dev-001",
+            "type": "String"
+        },
+        "storageAccounts_tcgnpaea6147sa116_externalid": {
+            "defaultValue": "/subscriptions/5f5542da-d967-40a1-b5f7-55d5fad7b90c/resourceGroups/tcg-pdae-a6147s001-rg002/providers/Microsoft.Storage/storageAccounts/tcgnpaea6147sa116",
+            "type": "String"
+        },
+        "privateDnsZones_privatelink_file_core_windows_net_externalid": {
+            "defaultValue": "/subscriptions/5f5542da-d967-40a1-b5f7-55d5fad7b90c/resourceGroups/tcg-npae-a6147-network-rg001/providers/Microsoft.Network/privateDnsZones/privatelink.file.core.windows.net",
+            "type": "String"
+        },
+        "vaults_tcgnpaea6147kv116_externalid": {
+            "defaultValue": "/subscriptions/5f5542da-d967-40a1-b5f7-55d5fad7b90c/resourceGroups/tcg-pdae-a6147s001-rg002/providers/Microsoft.KeyVault/vaults/tcgnpaea6147kv116",
+            "type": "String"
+        },
+        "privateDnsZones_privatelink_vaultcore_azure_net_externalid": {
+            "defaultValue": "/subscriptions/5f5542da-d967-40a1-b5f7-55d5fad7b90c/resourceGroups/tcg-npae-a6147-network-rg001/providers/Microsoft.Network/privateDnsZones/privatelink.vaultcore.azure.net",
+            "type": "String"
+        }
+    },
+    "variables": {},
+    "resources": [
+        {
+            "type": "Microsoft.KeyVault/vaults",
+            "apiVersion": "2025-05-01",
+            "name": "[parameters('vaults_tcgnpaea6657kv001_name')]",
+            "location": "eastus",
+            "properties": {
+                "sku": {
+                    "family": "A",
+                    "name": "Standard"
+                },
+                "tenantId": "b9f590d9-9519-48c7-8a74-129fd04c6ca1",
+                "networkAcls": {
+                    "bypass": "None",
+                    "defaultAction": "Deny",
+                    "ipRules": [],
+                    "virtualNetworkRules": []
+                },
+                "accessPolicies": [],
+                "enabledForDeployment": false,
+                "enabledForDiskEncryption": false,
+                "enabledForTemplateDeployment": false,
+                "enableSoftDelete": true,
+                "softDeleteRetentionInDays": 90,
+                "enableRbacAuthorization": true,
+                "vaultUri": "[concat('https://', parameters('vaults_tcgnpaea6657kv001_name'), '.vault.azure.net/')]",
+                "provisioningState": "Succeeded",
+                "publicNetworkAccess": "Disabled"
+            }
+        },
+        {
+            "type": "Microsoft.Network/privateDnsZones",
+            "apiVersion": "2024-06-01",
+            "name": "[parameters('privateDnsZones_privatelink_blob_core_windows_net_name')]",
+            "location": "global",
+            "properties": {}
+        },
+        {
+            "type": "Microsoft.Network/privateEndpoints",
+            "apiVersion": "2025-05-01",
+            "name": "[parameters('privateEndpoints_tcg_npae_a6147s001_pe001_name')]",
+            "location": "australiaeast",
+            "properties": {
+                "privateLinkServiceConnections": [
+                    {
+                        "name": "[parameters('privateEndpoints_tcg_npae_a6147s001_pe001_name')]",
+                        "id": "[concat(resourceId('Microsoft.Network/privateEndpoints', parameters('privateEndpoints_tcg_npae_a6147s001_pe001_name')), concat('/privateLinkServiceConnections/', parameters('privateEndpoints_tcg_npae_a6147s001_pe001_name')))]",
+                        "properties": {
+                            "privateLinkServiceId": "[parameters('storageAccounts_tcgnpaea6147sa116_externalid')]",
+                            "groupIds": [
+                                "blob"
+                            ],
+                            "privateLinkServiceConnectionState": {
+                                "status": "Approved",
+                                "description": "Auto-Approved",
+                                "actionsRequired": "None"
+                            }
+                        }
+                    }
+                ],
+                "manualPrivateLinkServiceConnections": [],
+                "customNetworkInterfaceName": "[concat(parameters('privateEndpoints_tcg_npae_a6147s001_pe001_name'), '-nic')]",
+                "subnet": {
+                    "id": "[concat(parameters('virtualNetworks_vnet_dev_001_externalid'), '/subnets/snet-storage-pe-dev-001')]"
+                },
+                "ipConfigurations": [],
+                "customDnsConfigs": [],
+                "ipVersionType": "IPv4"
+            }
+        },
+        {
+            "type": "Microsoft.Network/privateEndpoints",
+            "apiVersion": "2025-05-01",
+            "name": "[parameters('privateEndpoints_tcg_npae_a6147s001_pe002_name')]",
+            "location": "australiaeast",
+            "properties": {
+                "privateLinkServiceConnections": [
+                    {
+                        "name": "[parameters('privateEndpoints_tcg_npae_a6147s001_pe002_name')]",
+                        "id": "[concat(resourceId('Microsoft.Network/privateEndpoints', parameters('privateEndpoints_tcg_npae_a6147s001_pe002_name')), concat('/privateLinkServiceConnections/', parameters('privateEndpoints_tcg_npae_a6147s001_pe002_name')))]",
+                        "properties": {
+                            "privateLinkServiceId": "[parameters('storageAccounts_tcgnpaea6147sa116_externalid')]",
+                            "groupIds": [
+                                "file"
+                            ],
+                            "privateLinkServiceConnectionState": {
+                                "status": "Approved",
+                                "description": "Auto-Approved",
+                                "actionsRequired": "None"
+                            }
+                        }
+                    }
+                ],
+                "manualPrivateLinkServiceConnections": [],
+                "customNetworkInterfaceName": "[concat(parameters('privateEndpoints_tcg_npae_a6147s001_pe002_name'), '-nic')]",
+                "subnet": {
+                    "id": "[concat(parameters('virtualNetworks_vnet_dev_001_externalid'), '/subnets/snet-storage-pe-dev-001')]"
+                },
+                "ipConfigurations": [],
+                "customDnsConfigs": [],
+                "ipVersionType": "IPv4"
+            }
+        },
+        {
+            "type": "Microsoft.Network/privateEndpoints",
+            "apiVersion": "2025-05-01",
+            "name": "[parameters('privateEndpoints_tcg_npae_a6147s001_pe003_name')]",
+            "location": "australiaeast",
+            "properties": {
+                "privateLinkServiceConnections": [
+                    {
+                        "name": "[parameters('privateEndpoints_tcg_npae_a6147s001_pe003_name')]",
+                        "id": "[concat(resourceId('Microsoft.Network/privateEndpoints', parameters('privateEndpoints_tcg_npae_a6147s001_pe003_name')), concat('/privateLinkServiceConnections/', parameters('privateEndpoints_tcg_npae_a6147s001_pe003_name')))]",
+                        "properties": {
+                            "privateLinkServiceId": "[parameters('vaults_tcgnpaea6147kv116_externalid')]",
+                            "groupIds": [
+                                "vault"
+                            ],
+                            "privateLinkServiceConnectionState": {
+                                "status": "Approved",
+                                "actionsRequired": "None"
+                            }
+                        }
+                    }
+                ],
+                "manualPrivateLinkServiceConnections": [],
+                "customNetworkInterfaceName": "[concat(parameters('privateEndpoints_tcg_npae_a6147s001_pe003_name'), '-nic')]",
+                "subnet": {
+                    "id": "[concat(parameters('virtualNetworks_vnet_dev_001_externalid'), '/subnets/snet-kv-dev-001')]"
+                },
+                "ipConfigurations": [],
+                "customDnsConfigs": [],
+                "ipVersionType": "IPv4"
+            }
+        },
+        {
+            "type": "Microsoft.Network/privateDnsZones/A",
+            "apiVersion": "2024-06-01",
+            "name": "[concat(parameters('privateDnsZones_privatelink_blob_core_windows_net_name'), '/tcgnpaea6147sa116')]",
+            "dependsOn": [
+                "[resourceId('Microsoft.Network/privateDnsZones', parameters('privateDnsZones_privatelink_blob_core_windows_net_name'))]"
+            ],
+            "properties": {
+                "metadata": {
+                    "creator": "created by private endpoint tcg-npae-a6147s001-pe001 with resource guid 1ba67054-09b2-41b8-bcbf-109aa17aa4bb"
+                },
+                "ttl": 10,
+                "aRecords": [
+                    {
+                        "ipv4Address": "10.0.1.4"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "Microsoft.Network/privateDnsZones/SOA",
+            "apiVersion": "2024-06-01",
+            "name": "[concat(parameters('privateDnsZones_privatelink_blob_core_windows_net_name'), '/@')]",
+            "dependsOn": [
+                "[resourceId('Microsoft.Network/privateDnsZones', parameters('privateDnsZones_privatelink_blob_core_windows_net_name'))]"
+            ],
+            "properties": {
+                "ttl": 3600,
+                "soaRecord": {
+                    "email": "azureprivatedns-host.microsoft.com",
+                    "expireTime": 2419200,
+                    "host": "azureprivatedns.net",
+                    "minimumTtl": 10,
+                    "refreshTime": 3600,
+                    "retryTime": 300,
+                    "serialNumber": 1
+                }
+            }
+        },
+        {
+            "type": "Microsoft.Network/privateDnsZones/virtualNetworkLinks",
+            "apiVersion": "2024-06-01",
+            "name": "[concat(parameters('privateDnsZones_privatelink_blob_core_windows_net_name'), '/ieteu4prvbeio')]",
+            "location": "global",
+            "dependsOn": [
+                "[resourceId('Microsoft.Network/privateDnsZones', parameters('privateDnsZones_privatelink_blob_core_windows_net_name'))]"
+            ],
+            "properties": {
+                "registrationEnabled": false,
+                "resolutionPolicy": "Default",
+                "virtualNetwork": {
+                    "id": "[parameters('virtualNetworks_vnet_dev_001_externalid')]"
+                }
+            }
+        },
+        {
+            "type": "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
+            "apiVersion": "2025-05-01",
+            "name": "[concat(parameters('privateEndpoints_tcg_npae_a6147s001_pe002_name'), '/default')]",
+            "dependsOn": [
+                "[resourceId('Microsoft.Network/privateEndpoints', parameters('privateEndpoints_tcg_npae_a6147s001_pe002_name'))]"
+            ],
+            "properties": {
+                "privateDnsZoneConfigs": [
+                    {
+                        "name": "privatelink-file-core-windows-net",
+                        "properties": {
+                            "privateDnsZoneId": "[parameters('privateDnsZones_privatelink_file_core_windows_net_externalid')]"
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "type": "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
+            "apiVersion": "2025-05-01",
+            "name": "[concat(parameters('privateEndpoints_tcg_npae_a6147s001_pe003_name'), '/default')]",
+            "dependsOn": [
+                "[resourceId('Microsoft.Network/privateEndpoints', parameters('privateEndpoints_tcg_npae_a6147s001_pe003_name'))]"
+            ],
+            "properties": {
+                "privateDnsZoneConfigs": [
+                    {
+                        "name": "privatelink-vaultcore-azure-net",
+                        "properties": {
+                            "privateDnsZoneId": "[parameters('privateDnsZones_privatelink_vaultcore_azure_net_externalid')]"
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "type": "Microsoft.Network/privateEndpoints/privateDnsZoneGroups",
+            "apiVersion": "2025-05-01",
+            "name": "[concat(parameters('privateEndpoints_tcg_npae_a6147s001_pe001_name'), '/default')]",
+            "dependsOn": [
+                "[resourceId('Microsoft.Network/privateEndpoints', parameters('privateEndpoints_tcg_npae_a6147s001_pe001_name'))]",
+                "[resourceId('Microsoft.Network/privateDnsZones', parameters('privateDnsZones_privatelink_blob_core_windows_net_name'))]"
+            ],
+            "properties": {
+                "privateDnsZoneConfigs": [
+                    {
+                        "name": "privatelink-blob-core-windows-net",
+                        "properties": {
+                            "privateDnsZoneId": "[resourceId('Microsoft.Network/privateDnsZones', parameters('privateDnsZones_privatelink_blob_core_windows_net_name'))]"
+                        }
+                    }
+                ]
+            }
+        }
+    ]
+}

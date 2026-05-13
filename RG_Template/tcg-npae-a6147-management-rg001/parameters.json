@@ -1,0 +1,36 @@
+{
+    "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+        "vaults_tcgnpaea6657kv001_name": {
+            "value": null
+        },
+        "privateEndpoints_tcg_npae_a6147s001_pe001_name": {
+            "value": null
+        },
+        "privateEndpoints_tcg_npae_a6147s001_pe002_name": {
+            "value": null
+        },
+        "privateEndpoints_tcg_npae_a6147s001_pe003_name": {
+            "value": null
+        },
+        "privateDnsZones_privatelink_blob_core_windows_net_name": {
+            "value": null
+        },
+        "virtualNetworks_vnet_dev_001_externalid": {
+            "value": null
+        },
+        "storageAccounts_tcgnpaea6147sa116_externalid": {
+            "value": null
+        },
+        "privateDnsZones_privatelink_file_core_windows_net_externalid": {
+            "value": null
+        },
+        "vaults_tcgnpaea6147kv116_externalid": {
+            "value": null
+        },
+        "privateDnsZones_privatelink_vaultcore_azure_net_externalid": {
+            "value": null
+        }
+    }
+}
